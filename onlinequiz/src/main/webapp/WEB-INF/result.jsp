@@ -16,7 +16,7 @@
 <div class="box">
     <h1>Well done, <%= name %>!</h1>
     <p class="score"><%= score %> / <%= total %></p>
-    <a href="index.jsp">Take the quiz again</a>
+    <a href="quiz">Take the quiz again</a> | <a href="logout">Logout</a>
 </div>
 </body>
 </html>

@@ -10,6 +10,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
+// Loads the questions and shows them
 @WebServlet("/quiz")
 public class QuizServlet extends HttpServlet {
 
@@ -22,6 +23,8 @@ public class QuizServlet extends HttpServlet {
             response.sendRedirect("index.jsp");
             return;
         }
+
+        session.removeAttribute("score");   // allows a new attempt
 
         try {
             List<Question> questions = new QuizDAO().getQuestions();

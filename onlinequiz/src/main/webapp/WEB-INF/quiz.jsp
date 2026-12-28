@@ -8,6 +8,7 @@
 </head>
 <body>
 <div class="box">
+    <p><a href="logout">Logout</a></p>
     <h1>Answer all questions</h1>
     <form action="result" method="post">
     <%
