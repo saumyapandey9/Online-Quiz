@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.sql.SQLException;
 
-// GET: shows the form.  POST: creates the account.
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
 

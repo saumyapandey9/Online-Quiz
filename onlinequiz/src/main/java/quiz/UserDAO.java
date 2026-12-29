@@ -6,7 +6,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 
-// Database work for users
 public class UserDAO {
 
     // returns false if the username is already taken

@@ -27,6 +27,17 @@ public class ResultServlet extends HttpServlet {
             return;
         }
 
+        Long start = (Long) session.getAttribute("startTime");
+        String topic = (String) session.getAttribute("topic");
+
+        // the server checks the time (5 extra seconds for the network)
+        if (session.getAttribute("score") == null
+                && System.currentTimeMillis() - start > (QuizServlet.TIME_LIMIT + 5) * 1000L) {
+            session.removeAttribute("questions");
+            response.sendRedirect("topics?timeup=1");
+            return;
+        }
+
         // score only once, even if the form is sent again
         if (session.getAttribute("score") == null) {
             int score = 0;
@@ -38,7 +49,7 @@ public class ResultServlet extends HttpServlet {
             }
 
             try {
-                new QuizDAO().saveResult(name, score, questions.size());
+                new QuizDAO().saveResult(name, topic, score, questions.size());
             } catch (SQLException e) {
                 throw new ServletException("Database error", e);
             }

@@ -7,7 +7,6 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-// Stores a scrambled (hashed) form of the password, never the password itself
 public class PasswordUtil {
 
     public static String hash(String password) {

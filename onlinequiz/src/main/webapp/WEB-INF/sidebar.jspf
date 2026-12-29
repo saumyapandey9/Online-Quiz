@@ -1,0 +1,7 @@
+<aside>
+    <div class="logo">&#127891; Online Quiz</div>
+    <a class="menu <%= active.equals("topics") ? "on" : "" %>" href="topics">Topics</a>
+    <a class="menu <%= active.equals("history") ? "on" : "" %>" href="history">My scores</a>
+    <a class="menu <%= active.equals("leaderboard") ? "on" : "" %>" href="leaderboard">Leaderboard</a>
+    <a class="menu out" href="logout">Logout</a>
+</aside>

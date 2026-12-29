@@ -10,9 +10,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-// Loads the questions and shows them
 @WebServlet("/quiz")
 public class QuizServlet extends HttpServlet {
+
+    public static final int TIME_LIMIT = 300;    
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -20,19 +21,37 @@ public class QuizServlet extends HttpServlet {
 
         HttpSession session = request.getSession();
         if (session.getAttribute("name") == null) {
-            response.sendRedirect("index.jsp");
+            response.sendRedirect("login");
             return;
         }
 
-        session.removeAttribute("score");   // allows a new attempt
+        String topic = request.getParameter("topic");
+        Long start = (Long) session.getAttribute("startTime");
 
-        try {
-            List<Question> questions = new QuizDAO().getQuestions();
-            session.setAttribute("questions", questions);
-        } catch (SQLException e) {
-            throw new ServletException("Database error", e);
+        // Start a new attempt, unless this one is still running (so refresh does not reset the timer)
+        boolean running = start != null && session.getAttribute("score") == null
+                && topic != null && topic.equals(session.getAttribute("topic"))
+                && System.currentTimeMillis() - start < TIME_LIMIT * 1000L;
+
+        if (!running) {
+            try {
+                List<Question> questions = new QuizDAO().getQuestions(topic);
+                if (questions.isEmpty()) {
+                    response.sendRedirect("topics");
+                    return;
+                }
+                session.setAttribute("questions", questions);
+            } catch (SQLException e) {
+                throw new ServletException("Database error", e);
+            }
+            start = System.currentTimeMillis();
+            session.setAttribute("topic", topic);
+            session.setAttribute("startTime", start);
+            session.removeAttribute("score");
         }
 
+        long secondsLeft = TIME_LIMIT - (System.currentTimeMillis() - start) / 1000;
+        request.setAttribute("secondsLeft", secondsLeft);
         request.getRequestDispatcher("/WEB-INF/quiz.jsp").forward(request, response);
     }
 }

@@ -10,7 +10,6 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpSession;
 import java.sql.SQLException;
 
-// GET: shows the form (reads the cookie).  POST: checks the login.
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
@@ -18,7 +17,7 @@ public class LoginServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        Cookie[] cookies = request.getCookies();   // null when there are none
+        Cookie[] cookies = request.getCookies();   
         if (cookies != null) {
             for (Cookie c : cookies) {
                 if (c.getName().equals("username") && c.getValue().matches("[A-Za-z0-9_]{3,30}")) {
@@ -51,18 +50,16 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        // start a fresh session for the logged in user
         request.getSession().invalidate();
         HttpSession session = request.getSession();
         session.setAttribute("name", user);
 
-        // "Remember me": save the username (never the password) for 7 days
         boolean remember = request.getParameter("remember") != null;
         Cookie cookie = new Cookie("username", remember ? user : "");
         cookie.setMaxAge(remember ? 7 * 24 * 60 * 60 : 0);   // 0 deletes it
         cookie.setHttpOnly(true);
         response.addCookie(cookie);
 
-        response.sendRedirect("quiz");
+        response.sendRedirect("topics");
     }
 }

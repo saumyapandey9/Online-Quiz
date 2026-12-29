@@ -15,7 +15,7 @@
     </properties>
 
     <dependencies>
-        <!-- Servlet API: Tomcat already has it, so it is "provided" -->
+    
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
@@ -23,7 +23,6 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- MySQL driver for JDBC -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
